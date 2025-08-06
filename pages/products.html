@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روغن‌های گیاهی | مشتی مارکت</title>
+    
+    <!-- Modern Design CSS -->
+    <link rel="stylesheet" href="../css/modern-design.css">
+    <link rel="stylesheet" href="../css/image-fixes.css">
+    <link rel="stylesheet" href="../css/navbar-styles.css">
+    <link rel="stylesheet" href="../css/pages/products.css">
+    
+    <!-- Fallback CSS (loaded first as primary) -->
+    <link rel="stylesheet" href="../css/fallback-icons.css">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" onerror="this.onerror=null; this.href='../css/utilities.css';">
+    
+    <!-- Google Fonts - Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Modern Page Header -->
+    <section class="modern-page-header">
+        <div class="hero-background"></div>
+        <div class="page-header-container">
+            <h1 class="page-title">روغن‌های گیاهی</h1>
+            <nav class="breadcrumb">
+                <a href="../index.html">خانه</a>
+                <span>/</span>
+                <span>روغن‌های گیاهی</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <!-- Filters and Search -->
+            <div class="products-controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="جستجو در محصولات...">
+                </div>
+                
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>دسته‌بندی:</label>
+                        <select id="categoryFilter">
+                            <option value="">همه دسته‌ها</option>
+                            <option value="روغن گیاهی">روغن گیاهی</option>
+                            <option value="روغن پوست">روغن پوست</option>
+                            <option value="روغن مو">روغن مو</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>مرتب‌سازی:</label>
+                        <select id="sortFilter">
+                            <option value="default">پیش‌فرض</option>
+                            <option value="price-low">قیمت: کم به زیاد</option>
+                            <option value="price-high">قیمت: زیاد به کم</option>
+                            <option value="name">نام: الف تا ی</option>
+                            <option value="new">جدیدترین</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label>نمایش:</label>
+                        <select id="viewFilter">
+                            <option value="grid">شبکه‌ای</option>
+                            <option value="list">لیستی</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Products Grid -->
+            <div class="products-container">
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products will be loaded here -->
+                </div>
+                
+                <!-- Loading State -->
+                <div class="loading" id="loadingState">
+                    <div class="spinner"></div>
+                    <p>در حال بارگذاری محصولات...</p>
+                </div>
+                
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <i class="fas fa-box-open"></i>
+                    <h3>محصولی یافت نشد</h3>
+                    <p>متأسفانه محصولی با فیلترهای انتخاب شده یافت نشد.</p>
+                    <button class="btn btn-primary" onclick="resetFilters()">پاک کردن فیلترها</button>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+                <!-- Pagination will be generated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/path-manager.js"></script>
+    <script src="../js/api-manager.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/offline-manager.js"></script>
+    <script src="../js/navbar-functions.js"></script>
+    <script src="../js/spa-manager.js"></script>
+    <script src="../js/global-functions.js"></script>
+    <script src="../js/product-navigation.js"></script>
+    <script src="../js/cart-manager.js"></script>
+    <script src="../js/pages/products.js"></script>
+</body>
+</html> 

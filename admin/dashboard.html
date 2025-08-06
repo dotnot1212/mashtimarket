@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل مدیریت | مشتی مارکت</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/modern-design.css">
+    <link rel="stylesheet" href="../css/admin/dashboard.css">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Mobile-First Admin Dashboard Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: #f8f9fa;
+            direction: rtl;
+        }
+        
+        /* Sidebar Styles */
+        .admin-sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            height: 100vh;
+            overflow-y: auto;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+        }
+        
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+        
+        .sidebar-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar-header p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .admin-nav {
+            padding: 20px 0;
+        }
+        
+        .admin-nav-menu {
+            list-style: none;
+        }
+        
+        .admin-nav-item {
+            margin-bottom: 5px;
+        }
+        
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-right: 3px solid transparent;
+        }
+        
+        .admin-nav-link:hover,
+        .admin-nav-link.active {
+            background: rgba(255,255,255,0.1);
+            border-right-color: #fff;
+        }
+        
+        .admin-nav-link i {
+            margin-left: 15px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .admin-nav-link span {
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .admin-main {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        
+        /* Top Bar */
+        .admin-topbar {
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .topbar-left {
+            display: flex;
+            align-items: center;
+        }
+        
+        .sidebar-toggle {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+            margin-left: 15px;
+            padding: 5px;
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .admin-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .admin-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .admin-info p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        
+        /* Content Sections */
+        .admin-content {
+            padding: 20px;
+        }
+        
+        .admin-section {
+            display: none;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .section-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .section-header p {
+            color: #666;
+            font-size: 1rem;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .stat-content h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .stat-content p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .admin-table tr:hover {
+            background: #f8f9fa;
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        /* Forms */
+        .admin-form {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .admin-sidebar {
+                height: auto;
+                margin-bottom: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-table {
+                font-size: 0.9rem;
+            }
+            
+            .admin-table th,
+            .admin-table td {
+                padding: 8px;
+            }
+            
+            .topbar-right {
+                gap: 10px;
+            }
+            
+            .admin-info {
+                display: none;
+            }
+        }
+        
+
+    </style>
+</head>
+<body>
+
+
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Admin Container -->
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-lg-3 col-md-4 col-sm-12">
+                <aside class="admin-sidebar" id="admin-sidebar">
+                    <div class="sidebar-header">
+                        <h2>پنل مدیریت</h2>
+                        <p>مشتی مارکت</p>
+                    </div>
+                    
+                    <nav class="admin-nav">
+                        <ul class="admin-nav-menu">
+                            <li class="admin-nav-item">
+                                <a href="#dashboard" class="admin-nav-link active" onclick="showSection('dashboard')">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <span>داشبورد</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#products" class="admin-nav-link" onclick="showSection('products')">
+                                    <i class="fas fa-box"></i>
+                                    <span>مدیریت محصولات</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#categories" class="admin-nav-link" onclick="showSection('categories')">
+                                    <i class="fas fa-tags"></i>
+                                    <span>دسته‌بندی‌ها</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#orders" class="admin-nav-link" onclick="showSection('orders')">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span>سفارشات</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#users" class="admin-nav-link" onclick="showSection('users')">
+                                    <i class="fas fa-users"></i>
+                                    <span>کاربران</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#reports" class="admin-nav-link" onclick="showSection('reports')">
+                                    <i class="fas fa-chart-bar"></i>
+                                    <span>گزارشات</span>
+                                </a>
+                            </li>
+                            <li class="admin-nav-item">
+                                <a href="#settings" class="admin-nav-link" onclick="showSection('settings')">
+                                    <i class="fas fa-cog"></i>
+                                    <span>تنظیمات</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </aside>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-lg-9 col-md-8 col-sm-12">
+                <main class="admin-main" id="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="topbar-left">
+
+                    <h1 class="page-title" id="page-title">داشبورد</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="admin-user">
+                        <div class="admin-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="admin-info">
+                            <h4 id="admin-name">مدیر سیستم</h4>
+                            <p id="admin-role">super_admin</p>
+                        </div>
+                    </div>
+                    <button class="logout-btn" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i>
+                        خروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="admin-content">
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="admin-section active">
+                <div class="section-header">
+                    <h1>داشبورد مدیریت</h1>
+                    <p>خلاصه‌ای از وضعیت فروشگاه</p>
+                </div>
+                    <div class="section-content">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-box"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-products">۰</h3>
+                            <p>کل محصولات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-orders">۰</h3>
+                            <p>کل سفارشات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="total-users">۰</h3>
+                            <p>کل کاربران</p>
+                        </div>
+                    </div>
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                </div>
+                                <div class="stat-content">
+                                    <h3 id="total-revenue">۰ تومان</h3>
+                                    <p>درآمد کل</p>
+                </div>
+                    </div>
+                </div>
+
+                        <!-- Recent Orders -->
+                        <div class="admin-form">
+                            <h3>آخرین سفارشات</h3>
+                            <div id="recent-orders">
+                                <p>در حال بارگذاری...</p>
+                            </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="admin-section">
+                <div class="section-header">
+                    <h1>مدیریت محصولات</h1>
+                        <p>افزودن، ویرایش و حذف محصولات</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3>لیست محصولات</h3>
+                                <button class="btn btn-primary" onclick="showAddProductForm()">
+                        <i class="fas fa-plus"></i>
+                                    افزودن محصول
+                    </button>
+                </div>
+                            <div id="products-list">
+                                <p>در حال بارگذاری محصولات...</p>
+                    </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories" class="admin-section">
+                <div class="section-header">
+                    <h1>مدیریت دسته‌بندی‌ها</h1>
+                        <p>افزودن و ویرایش دسته‌بندی‌ها</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                                <h3>لیست دسته‌بندی‌ها</h3>
+                                <button class="btn btn-primary" onclick="showAddCategoryForm()">
+                        <i class="fas fa-plus"></i>
+                                    افزودن دسته‌بندی
+                    </button>
+                </div>
+                            <div id="categories-list">
+                                <p>در حال بارگذاری دسته‌بندی‌ها...</p>
+                            </div>
+                        </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="admin-section">
+                <div class="section-header">
+                    <h1>مدیریت سفارشات</h1>
+                        <p>مشاهده و مدیریت سفارشات</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <h3>لیست سفارشات</h3>
+                            <div id="orders-list">
+                                <p>در حال بارگذاری سفارشات...</p>
+                            </div>
+                </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="admin-section">
+                <div class="section-header">
+                    <h1>مدیریت کاربران</h1>
+                        <p>مشاهده و مدیریت کاربران</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <h3>لیست کاربران</h3>
+                            <div id="users-list">
+                                <p>در حال بارگذاری کاربران...</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="reports" class="admin-section">
+                    <div class="section-header">
+                        <h1>گزارشات</h1>
+                        <p>گزارشات فروش و آمار</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <h3>گزارشات فروش</h3>
+                            <div id="reports-content">
+                                <p>در حال بارگذاری گزارشات...</p>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings" class="admin-section">
+                    <div class="section-header">
+                        <h1>تنظیمات</h1>
+                        <p>تنظیمات سیستم</p>
+                    </div>
+                    <div class="section-content">
+                        <div class="admin-form">
+                            <h3>تنظیمات عمومی</h3>
+                            <div id="settings-content">
+                                <p>در حال بارگذاری تنظیمات...</p>
+                        </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Scripts -->
+    <script src="../js/admin/dashboard.js"></script>
+    <script>
+        // Mobile-first admin dashboard functionality
+        let currentSection = 'dashboard';
+        
+
+        
+        // Show section
+        function showSection(sectionName) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.admin-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            const selectedSection = document.getElementById(sectionName);
+            if (selectedSection) {
+                selectedSection.classList.add('active');
+            }
+            
+            // Update navigation
+            const navLinks = document.querySelectorAll('.admin-nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Update page title
+            const pageTitle = document.getElementById('page-title');
+            const titles = {
+                'dashboard': 'داشبورد',
+                'products': 'مدیریت محصولات',
+                'categories': 'دسته‌بندی‌ها',
+                'orders': 'سفارشات',
+                'users': 'کاربران',
+                'reports': 'گزارشات',
+                'settings': 'تنظیمات'
+            };
+            
+            if (pageTitle && titles[sectionName]) {
+                pageTitle.textContent = titles[sectionName];
+            }
+            
+            currentSection = sectionName;
+            
+
+            
+            // Load section data
+            loadSectionData(sectionName);
+        }
+        
+        // Load section data
+        function loadSectionData(sectionName) {
+            switch(sectionName) {
+                case 'dashboard':
+                    loadDashboardData();
+                    break;
+                case 'products':
+                    loadProductsData();
+                    break;
+                case 'categories':
+                    loadCategoriesData();
+                    break;
+                case 'orders':
+                    loadOrdersData();
+                    break;
+                case 'users':
+                    loadUsersData();
+                    break;
+                case 'reports':
+                    loadReportsData();
+                    break;
+                case 'settings':
+                    loadSettingsData();
+                    break;
+            }
+        }
+        
+        // Load dashboard data
+        function loadDashboardData() {
+            // Load stats
+            fetch('../api/admin.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    action: 'get_stats'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.getElementById('total-products').textContent = data.stats.products || 0;
+                    document.getElementById('total-orders').textContent = data.stats.orders || 0;
+                    document.getElementById('total-users').textContent = data.stats.users || 0;
+                    document.getElementById('total-revenue').textContent = (data.stats.revenue || 0).toLocaleString() + ' تومان';
+                }
+            })
+            .catch(error => {
+                console.error('Error loading dashboard data:', error);
+            });
+        }
+        
+        // Load products data
+        function loadProductsData() {
+            fetch('../api/products.php', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    action: 'get_all'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    displayProducts(data.products);
+                }
+            })
+            .catch(error => {
+                console.error('Error loading products:', error);
+            });
+        }
+        
+        // Display products
+        function displayProducts(products) {
+            const container = document.getElementById('products-list');
+            if (!products || products.length === 0) {
+                container.innerHTML = '<p>هیچ محصولی یافت نشد.</p>';
+                return;
+            }
+            
+            let html = `
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>نام محصول</th>
+                            <th>دسته‌بندی</th>
+                            <th>قیمت</th>
+                            <th>موجودی</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            products.forEach(product => {
+                html += `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>${product.category}</td>
+                        <td>${product.price.toLocaleString()} تومان</td>
+                        <td>${product.stock}</td>
+                        <td>
+                            <span class="btn btn-${product.status === 'active' ? 'success' : 'warning'}">
+                                ${product.status === 'active' ? 'فعال' : 'غیرفعال'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-primary" onclick="editProduct(${product.id})">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="btn btn-danger" onclick="deleteProduct(${product.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+        
+        // Load categories data
+        function loadCategoriesData() {
+            // Implementation for categories
+            document.getElementById('categories-list').innerHTML = '<p>در حال بارگذاری دسته‌بندی‌ها...</p>';
+        }
+        
+        // Load orders data
+        function loadOrdersData() {
+            // Implementation for orders
+            document.getElementById('orders-list').innerHTML = '<p>در حال بارگذاری سفارشات...</p>';
+        }
+        
+        // Load users data
+        function loadUsersData() {
+            // Implementation for users
+            document.getElementById('users-list').innerHTML = '<p>در حال بارگذاری کاربران...</p>';
+        }
+        
+        // Load reports data
+        function loadReportsData() {
+            // Implementation for reports
+            document.getElementById('reports-content').innerHTML = '<p>در حال بارگذاری گزارشات...</p>';
+        }
+        
+        // Load settings data
+        function loadSettingsData() {
+            // Implementation for settings
+            document.getElementById('settings-content').innerHTML = '<p>در حال بارگذاری تنظیمات...</p>';
+        }
+        
+        // Logout admin
+        function logoutAdmin() {
+            if (confirm('آیا مطمئن هستید که می‌خواهید خارج شوید؟')) {
+                localStorage.removeItem('user_session');
+                window.location.href = '../pages/auth.html';
+            }
+        }
+        
+        // Initialize admin dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is admin
+            const userSession = localStorage.getItem('user_session');
+            if (!userSession) {
+                window.location.href = '../pages/auth.html';
+                return;
+            }
+            
+                try {
+                    const session = JSON.parse(userSession);
+                if (!session.isAdmin) {
+                    window.location.href = '../pages/auth.html';
+                    return;
+                }
+                
+                // Update admin info
+                if (session.user) {
+                    document.getElementById('admin-name').textContent = session.user.name || 'مدیر سیستم';
+                    document.getElementById('admin-role').textContent = session.user.role || 'super_admin';
+                }
+                
+                // Load initial data
+                loadDashboardData();
+                
+            } catch (error) {
+                console.error('Error parsing user session:', error);
+                window.location.href = '../pages/auth.html';
+            }
+        });
+        
+
+    </script>
+</body>
+</html> 

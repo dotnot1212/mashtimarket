@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>داشبورد کاربری - مشتی مارکت</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="../css/main.css?v=1.0.1">
+    <link rel="stylesheet" href="../css/modern-design.css?v=1.0.1">
+    <link rel="stylesheet" href="../css/navbar-styles.css?v=1.0.1">
+    <link rel="stylesheet" href="../css/components.css?v=1.0.1">
+    <link rel="stylesheet" href="../css/header.css?v=1.0.1">
+    <link rel="stylesheet" href="../css/pages/user-dashboard.css?v=1.0.1">
+</head>
+<body>
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Main Content -->
+    <main class="user-dashboard">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <h1>داشبورد کاربری</h1>
+                <p>خوش آمدید به پنل کاربری مشتی مارکت</p>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="total-orders">0</h3>
+                        <p>کل سفارشات</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="pending-orders">0</h3>
+                        <p>سفارشات در انتظار</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="completed-orders">0</h3>
+                        <p>سفارشات تکمیل شده</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="total-spent">0 تومان</h3>
+                        <p>مجموع خریدها</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Sections -->
+            <div class="dashboard-sections">
+                <!-- Recent Orders -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>سفارشات اخیر</h2>
+                        <a href="orders.html" class="view-all-btn">مشاهده همه</a>
+                    </div>
+                    <div class="orders-list" id="recent-orders">
+                        <div class="skeleton-loader">
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                            <div class="skeleton-item"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Profile -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2>اطلاعات پروفایل</h2>
+                        <button class="edit-profile-btn" onclick="editProfile()">
+                            <i class="fas fa-edit"></i>
+                            ویرایش
+                        </button>
+                    </div>
+                    <div class="profile-info" id="profile-info">
+                        <div class="profile-item">
+                            <span class="label">نام:</span>
+                            <span class="value" id="user-name">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">ایمیل:</span>
+                            <span class="value" id="user-email">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">شماره موبایل:</span>
+                            <span class="value" id="user-phone">-</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="label">تاریخ عضویت:</span>
+                            <span class="value" id="user-joined">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modern Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="../js/path-manager.js?v=1.0.1"></script>
+    <script src="../js/api-manager.js?v=1.0.1"></script>
+    <script src="../js/components.js?v=1.0.1"></script>
+    <script src="../js/offline-manager.js?v=1.0.1"></script>
+    <script src="../js/navbar-functions.js?v=1.0.1"></script>
+    <script src="../js/global-functions.js?v=1.0.1"></script>
+    <script src="../js/global-auth.js?v=1.0.1"></script>
+    <script src="../js/user-dashboard.js?v=1.0.1"></script>
+    
+    <!-- Clear redirect flags when page loads -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear redirect flags when reaching user dashboard
+            const userSession = localStorage.getItem('user_session');
+            if (userSession) {
+                try {
+                    const session = JSON.parse(userSession);
+                    if (session.redirecting) {
+                        delete session.redirecting;
+                        localStorage.setItem('user_session', JSON.stringify(session));
+                    }
+                } catch (error) {
+                    console.error('Error clearing redirect flags:', error);
+                }
+            } else {
+                // Only redirect if user is not logged in
+                window.location.href = 'auth.html';
+            }
+        });
+    </script>
+</body>
+</html> 

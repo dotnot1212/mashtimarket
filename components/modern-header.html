@@ -1,0 +1,667 @@
+<!-- Modern Header Component -->
+<header class="modern-header" id="modern-header">
+    <div class="header-container">
+        <!-- Logo -->
+        <a href="index.html" class="logo" id="logo-link">
+            <div class="logo-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <span>مشتی مارکت</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="modern-nav">
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link" data-page="home" id="home-link">
+                        <i class="fas fa-home"></i>
+                        صفحه اصلی
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/products.html" class="nav-link" data-page="products" id="products-link">
+                        <i class="fas fa-box"></i>
+                        محصولات
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/about.html" class="nav-link" data-page="about" id="about-link">
+                        <i class="fas fa-info-circle"></i>
+                        درباره ما
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="pages/contact.html" class="nav-link" data-page="contact" id="contact-link">
+                        <i class="fas fa-envelope"></i>
+                        تماس با ما
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Cart & Actions -->
+            <div class="nav-actions">
+                <a href="pages/cart.html" class="nav-action-btn cart-btn" title="سبد خرید" id="cart-link">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" style="display: none;">0</span>
+                </a>
+
+                <!-- Dashboard Button (shown when logged in) -->
+                <a href="pages/user-dashboard.html" class="nav-action-btn dashboard-btn" title="داشبورد کاربری" id="dashboard-link" style="display: none;">
+                    <i class="fas fa-tachometer-alt"></i>
+                </a>
+
+                <!-- Login/Register Button (shown when not logged in) -->
+                <a href="pages/auth.html" class="nav-action-btn login-btn" title="ورود / ثبت نام" id="login-link">
+                    <i class="fas fa-user"></i>
+                </a>
+                
+                <!-- User Dropdown (shown when logged in) -->
+                <div class="user-dropdown-container" id="user-dropdown-container" style="display: none;">
+                    <button class="nav-action-btn user-btn" title="حساب کاربری" id="user-btn" onclick="toggleUserDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="user-dropdown-header">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="user-name">کاربر</span>
+                        </div>
+                        <div class="user-dropdown-menu">
+                            <a href="pages/user-dashboard.html" class="user-dropdown-item" onclick="closeUserDropdown()">
+                                <i class="fas fa-tachometer-alt"></i>
+                                داشبورد کاربری
+                            </a>
+                            <a href="#" class="user-dropdown-item" onclick="logoutUser(); closeUserDropdown();">
+                                <i class="fas fa-sign-out-alt"></i>
+                                خروج
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Button (shown when user is admin) -->
+                <a href="admin/dashboard.html" class="nav-action-btn admin-btn" title="پنل مدیریت" id="admin-link" style="display: none;">
+                    <i class="fas fa-cog"></i>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+            <span class="hamburger-line"></span>
+        </button>
+    </div>
+
+
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <h3>منو</h3>
+            <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-menu">
+            <li><a href="index.html" onclick="toggleMobileMenu()" id="mobile-home-link">صفحه اصلی</a></li>
+            <li><a href="pages/products.html" onclick="toggleMobileMenu()" id="mobile-products-link">محصولات</a></li>
+            <li><a href="pages/about.html" onclick="toggleMobileMenu()" id="mobile-about-link">درباره ما</a></li>
+            <li><a href="pages/contact.html" onclick="toggleMobileMenu()" id="mobile-contact-link">تماس با ما</a></li>
+        </ul>
+        <div class="mobile-actions">
+            <a href="pages/cart.html" class="mobile-action-btn" id="mobile-cart-link">
+                <i class="fas fa-shopping-cart"></i>
+                سبد خرید
+            </a>
+
+            <!-- Dashboard Button (mobile) -->
+            <a href="pages/user-dashboard.html" class="mobile-action-btn" onclick="toggleMobileMenu()" id="mobile-dashboard-link" style="display: none;">
+                <i class="fas fa-tachometer-alt"></i>
+                داشبورد کاربری
+            </a>
+
+            <!-- Login/Register Button (mobile) -->
+            <a href="pages/auth.html" class="mobile-action-btn" onclick="toggleMobileMenu()" id="mobile-login-link">
+                <i class="fas fa-user"></i>
+                ورود / ثبت نام
+            </a>
+            
+            <!-- User Menu (mobile) -->
+            <div class="mobile-user-menu" id="mobile-user-menu" style="display: none;">
+                <div class="mobile-user-header">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="mobile-user-name">کاربر</span>
+                </div>
+                <a href="pages/user-dashboard.html" class="mobile-action-btn" onclick="toggleMobileMenu()">
+                    <i class="fas fa-tachometer-alt"></i>
+                    داشبورد کاربری
+                </a>
+                <a href="#" class="mobile-action-btn" onclick="logoutUser(); toggleMobileMenu();">
+                    <i class="fas fa-sign-out-alt"></i>
+                    خروج
+                </a>
+            </div>
+            
+            <!-- Admin Button (mobile) -->
+            <a href="admin/dashboard.html" class="mobile-action-btn" onclick="toggleMobileMenu()" id="mobile-admin-link" style="display: none;">
+                <i class="fas fa-cog"></i>
+                پنل مدیریت
+            </a>
+        </div>
+    </div>
+</header>
+
+<style>
+/* Additional styles for modern header */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.nav-action-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+}
+
+.nav-action-btn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+/* Dashboard button specific styles */
+.nav-action-btn.dashboard-btn {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.nav-action-btn.dashboard-btn:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Admin button specific styles */
+.nav-action-btn.admin-btn {
+    background: var(--accent-color);
+    color: var(--white);
+}
+
+.nav-action-btn.admin-btn:hover {
+    background: var(--accent-color);
+    color: var(--white);
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: var(--shadow-xl);
+}
+
+/* User dropdown styles */
+.user-dropdown-container {
+    position: relative;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    min-width: 200px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all var(--transition-normal);
+}
+
+.user-dropdown.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.user-dropdown-header {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--gray-200);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.user-dropdown-header i {
+    font-size: 1.2em;
+    color: var(--primary-color);
+}
+
+.user-dropdown-header span {
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.user-dropdown-menu {
+    padding: var(--space-2);
+}
+
+.user-dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    color: var(--gray-700);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+    font-size: var(--text-sm);
+}
+
+.user-dropdown-item:hover {
+    background: var(--primary-color);
+    color: var(--white);
+    transform: translateX(-2px);
+}
+
+.user-dropdown-item i {
+    width: 16px;
+    text-align: center;
+}
+
+/* Mobile user menu styles */
+.mobile-user-menu {
+    border-top: 1px solid var(--gray-200);
+    padding-top: var(--space-3);
+    margin-top: var(--space-3);
+}
+
+.mobile-user-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--gray-50);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-2);
+}
+
+.mobile-user-header i {
+    font-size: 1.2em;
+    color: var(--primary-color);
+}
+
+.mobile-user-header span {
+    font-weight: 600;
+    color: var(--gray-700);
+}
+
+.cart-count, .favorites-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--accent-color);
+    color: var(--white);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: var(--space-4);
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+}
+
+.search-bar.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.search-container {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.search-input {
+    flex: 1;
+    padding: var(--space-3) var(--space-4);
+    border: 2px solid var(--gray-200);
+    border-radius: var(--radius-xl);
+    font-size: var(--text-base);
+    transition: all var(--transition-normal);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.search-submit, .search-close {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: var(--primary-color);
+    color: var(--white);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.search-submit:hover, .search-close:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+.mobile-menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: var(--space-2);
+}
+
+.hamburger-line {
+    width: 24px;
+    height: 3px;
+    background: var(--gray-600);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-normal);
+}
+
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 300px;
+    height: 100vh;
+    background: var(--white);
+    box-shadow: var(--shadow-2xl);
+    z-index: var(--z-modal);
+    transition: right var(--transition-normal);
+    overflow-y: auto;
+}
+
+.mobile-menu.active {
+    right: 0;
+}
+
+.mobile-menu-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-6);
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.mobile-menu-header h3 {
+    color: var(--gray-800);
+    font-size: var(--text-lg);
+    font-weight: 600;
+}
+
+.mobile-menu-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: var(--gray-100);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+}
+
+.mobile-menu-close:hover {
+    background: var(--gray-200);
+}
+
+.mobile-nav-menu {
+    list-style: none;
+    padding: var(--space-4);
+}
+
+.mobile-nav-menu li {
+    margin-bottom: var(--space-2);
+}
+
+.mobile-nav-menu a {
+    display: block;
+    padding: var(--space-3) var(--space-4);
+    color: var(--gray-700);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+}
+
+.mobile-nav-menu a:hover {
+    background: var(--gray-100);
+    color: var(--primary-color);
+}
+
+.mobile-actions {
+    padding: var(--space-4);
+    border-top: 1px solid var(--gray-200);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.mobile-action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background: var(--gray-100);
+    color: var(--gray-700);
+    text-decoration: none;
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+}
+
+.mobile-action-btn:hover {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+/* Mobile dashboard button styles */
+.mobile-action-btn#mobile-dashboard-link {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.mobile-action-btn#mobile-dashboard-link:hover {
+    background: var(--primary-dark);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+/* Mobile admin button styles */
+.mobile-action-btn#mobile-admin-link {
+    background: var(--accent-color);
+    color: var(--white);
+}
+
+.mobile-action-btn#mobile-admin-link:hover {
+    background: var(--accent-color);
+    color: var(--white);
+    transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+    .modern-nav {
+        display: none;
+    }
+    
+    .mobile-menu-toggle {
+        display: flex;
+    }
+    
+    .mobile-menu-toggle.active .hamburger-line:nth-child(1) {
+        transform: rotate(45deg) translate(6px, 6px);
+    }
+    
+    .mobile-menu-toggle.active .hamburger-line:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .mobile-menu-toggle.active .hamburger-line:nth-child(3) {
+        transform: rotate(-45deg) translate(6px, -6px);
+    }
+}
+</style>
+
+<script>
+// Modern Header JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    const header = document.getElementById('modern-header');
+
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+    
+    // Fix navigation paths based on current page
+    fixNavigationPaths();
+    
+    // Set active navigation link
+    setActiveNavigationLink();
+    
+    // Note: updateAuthUI is now called from global-auth.js
+    
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 50) {
+            header.classList.add('scrolled');
+        } else {
+            header.classList.remove('scrolled');
+        }
+    });
+    
+
+    
+    // Mobile menu functionality
+    window.toggleMobileMenu = function() {
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        
+        if (mobileMenu && mobileMenuToggle) {
+            mobileMenu.classList.toggle('active');
+            mobileMenuToggle.classList.toggle('active');
+            document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+        }
+    };
+    
+
+    
+    // Close mobile menu on escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            mobileMenu.classList.remove('active');
+            mobileMenuToggle.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', function(e) {
+        if (!mobileMenu.contains(e.target) && !mobileMenuToggle.contains(e.target)) {
+            mobileMenu.classList.remove('active');
+            mobileMenuToggle.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+    
+    // Fix navigation paths function using Path Manager
+    function fixNavigationPaths() {
+        if (window.pathManager) {
+            window.pathManager.fixNavigationLinks();
+        } else {
+            console.warn('Path Manager not available, using fallback method');
+            // Fallback method
+            const currentPath = window.location.pathname;
+            const projectBase = currentPath.includes('/online%20shop/') ? '/online%20shop/' : '/';
+            
+            // Fix logo link
+            const logoLink = document.getElementById('logo-link');
+            if (logoLink) {
+                logoLink.href = projectBase + 'index.html';
+            }
+            
+            // Fix navigation links with absolute paths
+            const navLinks = [
+                { id: 'home-link', path: 'index.html' },
+                { id: 'products-link', path: 'pages/products.html' },
+                { id: 'about-link', path: 'pages/about.html' },
+                { id: 'contact-link', path: 'pages/contact.html' },
+                { id: 'cart-link', path: 'pages/cart.html' },
+                { id: 'dashboard-link', path: 'pages/user-dashboard.html' },
+                { id: 'mobile-home-link', path: 'index.html' },
+                { id: 'mobile-products-link', path: 'pages/products.html' },
+                { id: 'mobile-about-link', path: 'pages/about.html' },
+                { id: 'mobile-contact-link', path: 'pages/contact.html' },
+                { id: 'mobile-cart-link', path: 'pages/cart.html' },
+                { id: 'mobile-dashboard-link', path: 'pages/user-dashboard.html' },
+                { id: 'login-link', path: 'pages/auth.html' },
+                { id: 'mobile-login-link', path: 'pages/auth.html' },
+                { id: 'admin-link', path: 'admin/dashboard.html' },
+                { id: 'mobile-admin-link', path: 'admin/dashboard.html' }
+            ];
+            
+            navLinks.forEach(link => {
+                const element = document.getElementById(link.id);
+                if (element) {
+                    const newPath = projectBase + link.path;
+                    element.href = newPath;
+                }
+            });
+        }
+    }
+    
+    // Note: updateAuthUI function is now in global-auth.js
+    
+    // Note: getApiPath function is now in global-auth.js
+    
+    // Note: logoutUser function is now in global-auth.js
+    
+    // Note: showNotification function is now in global-auth.js
+    
+    // Note: setActiveNavigationLink function is now in navbar-functions.js
+});
+</script> 

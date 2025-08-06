@@ -1,0 +1,120 @@
+/* Fallback Icons CSS - Used when Font Awesome CDN is unavailable */
+
+/* Basic icon fallbacks using Unicode characters */
+.fas, .fa, .fab, .far {
+    font-family: 'Arial', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* Shopping cart icon */
+.fa-shopping-cart::before { content: "🛒"; }
+.fa-shopping-bag::before { content: "🛍️"; }
+.fa-shopping-basket::before { content: "🧺"; }
+
+/* Heart icon */
+.fa-heart::before { content: "❤️"; }
+
+/* Eye icon */
+.fa-eye::before { content: "👁️"; }
+
+/* Info circle */
+.fa-info-circle::before { content: "ℹ️"; }
+
+/* Mobile icons */
+.fa-mobile-alt::before { content: "📱"; }
+.fa-mobile::before { content: "📱"; }
+
+/* T-shirt icon */
+.fa-tshirt::before { content: "👕"; }
+
+/* Home icon */
+.fa-home::before { content: "🏠"; }
+
+/* Sports icons */
+.fa-futbol::before { content: "⚽"; }
+.fa-basketball-ball::before { content: "🏀"; }
+
+/* Social media icons */
+.fa-instagram::before { content: "📷"; }
+.fa-telegram::before { content: "📨"; }
+.fa-twitter::before { content: "🐦"; }
+.fa-facebook::before { content: "📘"; }
+
+/* Navigation icons */
+.fa-bars::before { content: "☰"; }
+.fa-times::before { content: "✕"; }
+.fa-chevron-left::before { content: "‹"; }
+.fa-chevron-right::before { content: "›"; }
+.fa-chevron-up::before { content: "⌃"; }
+.fa-chevron-down::before { content: "⌄"; }
+
+/* User icons */
+.fa-user::before { content: "👤"; }
+.fa-user-circle::before { content: "👤"; }
+.fa-sign-in-alt::before { content: "➡️"; }
+.fa-sign-out-alt::before { content: "⬅️"; }
+
+/* Search icon */
+.fa-search::before { content: "🔍"; }
+
+/* Star icons */
+.fa-star::before { content: "⭐"; }
+.fa-star-half-alt::before { content: "⭐"; }
+
+/* Check icons */
+.fa-check::before { content: "✓"; }
+.fa-check-circle::before { content: "✅"; }
+
+/* Close icons */
+.fa-times-circle::before { content: "❌"; }
+
+/* Plus/Minus icons */
+.fa-plus::before { content: "+"; }
+.fa-minus::before { content: "-"; }
+
+/* Arrow icons */
+.fa-arrow-left::before { content: "←"; }
+.fa-arrow-right::before { content: "→"; }
+.fa-arrow-up::before { content: "↑"; }
+.fa-arrow-down::before { content: "↓"; }
+
+/* Phone icons */
+.fa-phone::before { content: "📞"; }
+.fa-envelope::before { content: "✉️"; }
+.fa-map-marker-alt::before { content: "📍"; }
+
+/* Clock icons */
+.fa-clock::before { content: "🕐"; }
+.fa-calendar::before { content: "📅"; }
+
+/* Settings icons */
+.fa-cog::before { content: "⚙️"; }
+.fa-wrench::before { content: "🔧"; }
+
+/* Notification icons */
+.fa-bell::before { content: "🔔"; }
+.fa-exclamation-triangle::before { content: "⚠️"; }
+
+/* Success/Error icons */
+.fa-check-circle::before { content: "✅"; }
+.fa-exclamation-circle::before { content: "❌"; }
+.fa-info-circle::before { content: "ℹ️"; }
+
+/* Payment icons */
+.fa-credit-card::before { content: "💳"; }
+.fa-money-bill::before { content: "💰"; }
+
+/* Shipping icons */
+.fa-truck::before { content: "🚚"; }
+.fa-shipping-fast::before { content: "🚀"; }
+
+/* Product icons */
+.fa-box::before { content: "📦"; }
+.fa-tag::before { content: "🏷️"; }
+.fa-percentage::before { content: "%"; }
+
+/* Menu icons */
+.fa-bars::before { content: "☰"; }
+.fa-ellipsis-h::before { content: "⋯"; }
+.fa-ellipsis-v::before { content: "⋮"; } 

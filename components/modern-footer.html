@@ -1,0 +1,391 @@
+<!-- Modern Footer Component -->
+<footer class="modern-footer">
+    <div class="footer-background"></div>
+    <div class="footer-container">
+        <!-- Main Footer Content -->
+        <div class="footer-content">
+            <!-- Company Info -->
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <span>مشتی مارکت</span>
+                </div>
+                <p class="footer-description">
+                    بهترین روغن‌های گیاهی طبیعی را با کیفیت بالا و قیمت مناسب از ما بخواهید. 
+                    تجربه‌ای متفاوت در خرید محصولات طبیعی
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="اینستاگرام">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="تلگرام">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="واتساپ">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link" title="لینکدین">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-section">
+                <h3 class="footer-title">دسترسی سریع</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html" class="footer-link">صفحه اصلی</a></li>
+                    <li><a href="pages/products.html" class="footer-link">محصولات</a></li>
+                    <li><a href="pages/about.html" class="footer-link">درباره ما</a></li>
+                    <li><a href="pages/contact.html" class="footer-link">تماس با ما</a></li>
+                    <li><a href="pages/cart.html" class="footer-link">سبد خرید</a></li>
+                </ul>
+            </div>
+
+            <!-- Customer Service -->
+            <div class="footer-section">
+                <h3 class="footer-title">خدمات مشتریان</h3>
+                <ul class="footer-links">
+                    <li><a href="pages/shopping-guide.html" class="footer-link">راهنمای خرید</a></li>
+                    <li><a href="#" class="footer-link">شرایط بازگشت</a></li>
+                    <li><a href="pages/contact.html#faq" class="footer-link">سوالات متداول</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h3 class="footer-title">اطلاعات تماس</h3>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>۰۲۱-۱۲۳۴۵۶۷۸</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>۰۹۱۲-۱۲۳۴۵۶۷</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@shop.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>تهران، خیابان ولیعصر، پلاک ۱۲۳</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="footer-bottom-content">
+                <p class="copyright">
+                    &copy; ۱۴۰۲ مشتی مارکت. تمامی حقوق محفوظ است.
+                </p>
+
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+/* Modern Footer Styles */
+.modern-footer {
+    background: var(--gradient-dark);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+    margin-top: var(--space-16);
+}
+
+.footer-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(44, 62, 80, 0.1) 0%, rgba(52, 73, 94, 0.1) 100%);
+    opacity: 0.3;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-4);
+    position: relative;
+    z-index: 1;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--space-8);
+    padding: var(--space-12) 0;
+}
+
+.footer-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--space-4);
+}
+
+.footer-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: var(--text-lg);
+}
+
+.footer-description {
+    color: var(--gray-300);
+    line-height: 1.6;
+    margin-bottom: var(--space-4);
+}
+
+.social-links {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.social-link {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+}
+
+.social-link:hover {
+    background: var(--primary-color);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.footer-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: var(--space-4);
+    position: relative;
+}
+
+.footer-title::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    right: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.footer-link {
+    color: var(--gray-300);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    position: relative;
+    padding-right: var(--space-3);
+}
+
+.footer-link::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    transition: width var(--transition-normal);
+    transform: translateY(-50%);
+}
+
+.footer-link:hover {
+    color: var(--white);
+    padding-right: var(--space-6);
+}
+
+.footer-link:hover::before {
+    width: 20px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--gray-300);
+}
+
+.contact-item i {
+    width: 20px;
+    color: var(--primary-color);
+    font-size: var(--text-sm);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--space-6) 0;
+}
+
+.footer-bottom-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+.copyright {
+    color: var(--gray-400);
+    font-size: var(--text-sm);
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: var(--space-6);
+}
+
+.footer-bottom-link {
+    color: var(--gray-400);
+    text-decoration: none;
+    font-size: var(--text-sm);
+    transition: color var(--transition-normal);
+}
+
+.footer-bottom-link:hover {
+    color: var(--white);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+        padding: var(--space-8) 0;
+        text-align: center;
+    }
+    
+    .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+        gap: var(--space-3);
+    }
+    
+    .footer-bottom-links {
+        justify-content: center;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .footer-title::after {
+        right: 50%;
+        transform: translateX(50%);
+    }
+    
+    .footer-logo {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-content {
+        padding: var(--space-6) 0;
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        padding: var(--space-4) 0;
+    }
+    
+    .social-links {
+        justify-content: center;
+    }
+    
+    .contact-item {
+        font-size: var(--text-sm);
+        text-align: center;
+    }
+}
+</style>
+
+<script>
+// Modern Footer JavaScript
+document.addEventListener('DOMContentLoaded', function() {
+    // Fix footer links based on current page
+    fixFooterPaths();
+    
+    // Add smooth scrolling for anchor links
+    const footerLinks = document.querySelectorAll('.footer-link');
+    footerLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href');
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    });
+    
+    // Fix footer paths function
+    function fixFooterPaths() {
+        const isInPagesFolder = window.location.pathname.includes('/pages/');
+        const basePath = isInPagesFolder ? '../' : '';
+        
+        const footerLinks = document.querySelectorAll('.footer-link');
+        footerLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href && !href.startsWith('http') && !href.startsWith('#')) {
+                if (isInPagesFolder) {
+                    if (href === 'index.html') {
+                        link.setAttribute('href', '../index.html');
+                    } else if (href.startsWith('pages/')) {
+                        link.setAttribute('href', basePath + href);
+                    } else if (!href.startsWith('../')) {
+                        link.setAttribute('href', basePath + 'pages/' + href);
+                    }
+                }
+            }
+        });
+    }
+});
+</script> 

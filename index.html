@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>مشتی مارکت | فروشگاه روغن‌های گیاهی</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="images/favicon.ico">
+    
+    <!-- Modern Design CSS -->
+    <link rel="stylesheet" href="css/modern-design.css?v=1.0.1">
+    <link rel="stylesheet" href="css/image-fixes.css?v=1.0.1">
+    <link rel="stylesheet" href="css/navbar-styles.css?v=1.0.1">
+    <link rel="stylesheet" href="css/homepage.css?v=1.0.1">
+    
+    <!-- Fallback CSS (loaded first as primary) -->
+    <link rel="stylesheet" href="css/fallback-icons.css?v=1.0.1">
+    
+    <!-- Font Awesome (will override fallback if successful) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" onload="console.log('Font Awesome loaded successfully')" onerror="console.log('Font Awesome failed, using fallback')">
+    
+    <!-- Google Fonts (will override fallback if successful) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" onload="console.log('Google Fonts loaded successfully')" onerror="console.log('Google Fonts failed, using fallback')">
+    
+    <!-- Preload critical images -->
+    <link rel="preload" href="images/hero-section-bg.png" as="image">
+</head>
+<body>
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Modern Hero Section -->
+    <section class="modern-hero">
+        <div class="hero-background"></div>
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    به مشتی مارکت خوش آمدید
+                    <span class="gradient-text">🌿</span>
+                </h1>
+                <p class="hero-subtitle">
+                    بهترین روغن‌های گیاهی طبیعی را با کیفیت بالا و قیمت مناسب از ما بخواهید. 
+                    تجربه‌ای متفاوت در خرید محصولات طبیعی
+                </p>
+                <div class="hero-actions">
+                    <a href="pages/products.html" class="modern-btn modern-btn-primary">
+                        <i class="fas fa-shopping-bag"></i>
+                        مشاهده محصولات
+                    </a>
+                    <a href="pages/about.html" class="modern-btn modern-btn-secondary">
+                        <i class="fas fa-info-circle"></i>
+                        درباره ما
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="images/hero-section-bg.png" alt="مشتی مارکت - بهترین روغن‌های گیاهی طبیعی" loading="lazy">
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="modern-features">
+        <div class="products-container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>ارسال سریع</h3>
+                    <p>ارسال رایگان برای سفارشات بالای ۵۰۰ هزار تومان</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>ضمانت کیفیت</h3>
+                    <p>تمام محصولات با گارانتی معتبر عرضه می‌شوند</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>پشتیبانی ۲۴/۷</h3>
+                    <p>پشتیبانی شبانه‌روزی برای رفع مشکلات شما</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-undo"></i>
+                    </div>
+                    <h3>بازگشت آسان</h3>
+                    <p>امکان بازگشت محصول تا ۷ روز پس از خرید</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="modern-products">
+        <div class="products-container">
+            <h2 class="section-title">روغن‌های ویژه</h2>
+            <p class="section-subtitle">بهترین روغن‌های گیاهی با تخفیف ویژه</p>
+            
+            <div class="products-grid" id="featured-products">
+                <!-- Products will be loaded dynamically -->
+                <div class="modern-loading">
+                    <div class="modern-spinner"></div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="pages/products.html" class="modern-btn modern-btn-accent">
+                    <i class="fas fa-eye"></i>
+                    مشاهده همه محصولات
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <div id="footer-placeholder"></div>
+
+    <!-- Scripts -->
+    <script src="js/path-manager.js?v=1.0.1"></script>
+    <script src="js/api-fallback.js?v=1.0.2"></script>
+    <script src="js/api-manager.js?v=1.0.1"></script>
+    <script src="js/components.js?v=1.0.1"></script>
+    <script src="js/offline-manager.js?v=1.0.1"></script>
+    <script src="js/loading-manager.js?v=1.0.1"></script>
+    <script src="js/navbar-functions.js?v=1.0.1"></script>
+    <script src="js/spa-manager.js?v=1.0.1"></script>
+    <script src="js/global-functions.js?v=1.0.1"></script>
+    <script src="js/global-auth.js?v=1.0.1"></script>
+    <script src="js/auto-login.js?v=1.0.1"></script>
+    <script src="js/product-navigation.js?v=1.0.1"></script>
+    <script src="js/main.js?v=1.0.1"></script>
+    <script src="js/homepage.js?v=1.0.1"></script>
+    <script src="js/system-health-check.js?v=1.0.2"></script>
+    
+    <!-- Clear redirect flags when homepage loads -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Clear redirect flags when reaching homepage
+            const userSession = localStorage.getItem('user_session');
+            if (userSession) {
+                try {
+                    const session = JSON.parse(userSession);
+                    if (session.redirecting) {
+                        delete session.redirecting;
+                        localStorage.setItem('user_session', JSON.stringify(session));
+                    }
+                } catch (error) {
+                    console.error('Error clearing redirect flags:', error);
+                }
+            }
+        });
+    </script>
+</body>
+</html> 

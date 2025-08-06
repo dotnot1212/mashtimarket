@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات محصول | مشتی مارکت</title>
+    
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/shared.css">
+    <link rel="stylesheet" href="../css/modern-design.css">
+    <link rel="stylesheet" href="../css/navbar-styles.css">
+    <link rel="stylesheet" href="../css/pages/product-detail.css">
+    
+    <!-- Font Awesome (will override fallback if successful) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" onload="console.log('Font Awesome loaded successfully')" onerror="console.log('Font Awesome failed, using fallback')">
+    
+    <!-- Google Fonts (will override fallback if successful) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" onload="console.log('Google Fonts loaded successfully')" onerror="console.log('Google Fonts failed, using fallback')">
+</head>
+<body>
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+    <!-- Product Detail Section -->
+    <section class="product-detail">
+        <div class="container">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb">
+                <a href="../index.html">خانه</a>
+                <span>/</span>
+                <a href="products.html">محصولات</a>
+                <span>/</span>
+                <span id="productName">محصول</span>
+            </nav>
+
+            <!-- Product Content -->
+            <div class="product-content">
+                <!-- Product Images -->
+                <div class="product-images">
+                    <div class="main-image">
+                        <img id="mainImage" src="../images/products/oil zarde egg.jpg" alt="محصول" onerror="this.src='../images/products/oil zarde egg.jpg'">
+                        <div class="image-badges">
+                            <span class="badge-new" id="newBadge" style="display: none;">جدید</span>
+                            <span class="badge-discount" id="discountBadge" style="display: none;">تخفیف</span>
+                        </div>
+                    </div>
+                    <div class="image-thumbnails" id="imageThumbnails">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info">
+                    <h1 id="productTitle">نام محصول</h1>
+                    
+                    <div class="product-meta">
+                        <span class="category">
+                            <i class="fas fa-tag"></i>
+                            <span id="productCategory">دسته‌بندی</span>
+                        </span>
+
+                    </div>
+
+                    <div class="product-description" id="productDescription">
+                        توضیحات محصول اینجا قرار می‌گیرد...
+                    </div>
+
+                    <div class="product-features" id="productFeatures">
+                        <h3>ویژگی‌های محصول:</h3>
+                        <ul>
+                            <!-- Features will be loaded here -->
+                        </ul>
+                    </div>
+
+                    <div class="product-price-section">
+                        <div class="price-info">
+                            <div class="current-price" id="currentPrice">قیمت</div>
+                            <div class="original-price" id="originalPrice" style="display: none;">قیمت اصلی</div>
+                            <div class="discount-percent" id="discountPercent" style="display: none;">تخفیف</div>
+                        </div>
+                    </div>
+
+                    <div class="product-actions">
+                        <div class="quantity-selector">
+                            <label>تعداد:</label>
+                            <div class="quantity-controls">
+                                <button class="quantity-btn" onclick="decreaseQuantity()">-</button>
+                                <input type="number" id="quantity" value="1" min="1" max="99">
+                                <button class="quantity-btn" onclick="increaseQuantity()">+</button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="addToCart()">
+                                <i class="fas fa-cart-plus"></i>
+                                افزودن به سبد خرید
+                            </button>
+
+                        </div>
+                    </div>
+
+                    <div class="product-extra-info">
+                        <div class="info-item">
+                            <i class="fas fa-shipping-fast"></i>
+                            <span>ارسال رایگان برای خرید بالای ۵۰۰ هزار تومان</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>گارانتی ۱۸ ماهه</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-undo"></i>
+                            <span>بازگشت ۷ روزه</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/path-manager.js"></script>
+    <script src="../js/api-manager.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/offline-manager.js"></script>
+    <script src="../js/navbar-functions.js"></script>
+    <script src="../js/spa-manager.js"></script>
+    <script src="../js/global-functions.js"></script>
+    <script src="../js/product-navigation.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+</html> 

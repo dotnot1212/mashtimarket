@@ -1,0 +1,33 @@
+نت فراز {
+email : Am.ie67@yahoo.com
+pass : Pardakhtkari00
+token : UMyNfMmjU9
+}
+
+پنل مدیریت {
+**برای ورود به عنوان مدیر:**
+   - ایمیل: `admin@shop.com`
+   - رمز عبور: `admin123`
+}
+
+parspack {
+
+   database{
+      Database:	h326328_mashti
+      Host:	localhost
+      Username:	h326328_dotnot
+      Password:	Pardakhtkari00
+   }
+
+
+
+}
+
+net farraz{
+   دیتابیس:	mashtima_market
+هاست:	localhost
+نام کاربری:	mashtima_dotnot
+رمزعبور:	Pardakhtkari00
+
+ 
+}

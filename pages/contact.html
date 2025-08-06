@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تماس با ما | مشتی مارکت</title>
+    
+    <!-- Modern Design CSS -->
+    <link rel="stylesheet" href="../css/modern-design.css">
+    <link rel="stylesheet" href="../css/navbar-styles.css">
+    <link rel="stylesheet" href="../css/image-fixes.css">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" onerror="this.onerror=null; this.href='../css/fallback-icons.css';">
+    
+    <!-- Google Fonts - Vazirmatn -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Page specific CSS -->
+    <link rel="stylesheet" href="../css/pages/contact.css">
+
+    <!-- Admin Dashboard CSS for sidebar button -->
+    <link rel="stylesheet" href="../css/admin/dashboard.css">
+</head>
+<body>
+    <!-- Modern Header -->
+    <div id="header-placeholder"></div>
+
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" onclick="closeAdminSidebar()"></div>
+
+    <!-- Mobile Menu Toggle for Admin -->
+    <button class="admin-mobile-toggle" onclick="toggleAdminSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>تماس با ما</h1>
+            <nav class="breadcrumb">
+                <a href="../index.html">خانه</a>
+                <span>/</span>
+                <span>تماس با ما</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <div class="container">
+            <div class="contact-content">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2>اطلاعات تماس</h2>
+                    <p>ما آماده پاسخگویی به سوالات و پیشنهادات شما عزیزان هستیم. می‌توانید از طریق روش‌های زیر با ما در ارتباط باشید.</p>
+                    
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>آدرس</h3>
+                                <p>تهران، خیابان ولیعصر، پلاک ۱۲۳</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>تلفن</h3>
+                                <p>۰۲۱-۱۲۳۴۵۶۷۸</p>
+                                <p>۰۹۱۲-۱۲۳۴۵۶۷</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>ایمیل</h3>
+                                <p>info@shop.com</p>
+                                <p>support@shop.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-details">
+                                <h3>ساعات کاری</h3>
+                                <p>شنبه تا چهارشنبه: ۸ صبح تا ۶ عصر</p>
+                                <p>پنجشنبه: ۸ صبح تا ۲ ظهر</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="social-links">
+                        <h3>شبکه‌های اجتماعی</h3>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-telegram"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <a href="#" class="social-icon">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+        <div class="container">
+            <h2>موقعیت ما</h2>
+            <div class="map-container">
+                <div class="map-placeholder">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <p>نقشه در اینجا نمایش داده می‌شود</p>
+                    <small>برای نمایش نقشه واقعی، کد Google Maps را اینجا قرار دهید</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>سوالات متداول</h2>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>چگونه می‌توانم سفارش خود را پیگیری کنم؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>پس از ثبت سفارش، کد پیگیری برای شما ارسال می‌شود. می‌توانید با استفاده از این کد، وضعیت سفارش خود را در بخش "پیگیری سفارش" مشاهده کنید.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>آیا امکان بازگشت کالا وجود دارد؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>بله، امکان بازگشت کالا تا ۷ روز پس از تحویل وجود دارد. کالا باید در شرایط اولیه و بدون استفاده باشد.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>هزینه ارسال چقدر است؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>برای سفارشات بالای ۵۰۰ هزار تومان، ارسال رایگان است. در غیر این صورت، هزینه ارسال بر اساس وزن و مسافت محاسبه می‌شود.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h3>آیا محصولات گارانتی دارند؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>بله، تمام محصولات ما دارای گارانتی اصالت و کیفیت هستند. مدت گارانتی بر اساس نوع محصول متفاوت است.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Component Placeholder -->
+    <div id="footer-placeholder"></div>
+
+    <script src="../js/path-manager.js"></script>
+    <script src="../js/components.js"></script>
+    <script src="../js/offline-manager.js"></script>
+    <script src="../js/navbar-functions.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/pages/contact.js"></script>
+    <script src="../js/admin/dashboard.js"></script>
+</body>
+</html> 
